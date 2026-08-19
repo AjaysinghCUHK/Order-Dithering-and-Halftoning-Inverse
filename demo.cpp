@@ -5,12 +5,19 @@
 
 /* -------------------- CALL YOUR FUNCTIONS IN main() -------------------- */
 
+void print_helptext(char** argv) {
+	printf("USAGE:\n");
+	printf("  %s -dither -n BLUR_SIZE src.bmp result.bmp\n", argv[0]);
+	printf("  %s -inverse -n BLUR_SIZE src.bmp result.bmp\n", argv[0]);
+	printf("BLUR_SIZE must be a positive odd number, for example 5\n");
+}
+
 int main(int argc, char** argv)
 {
 	if (argc != 6)
 	{
-		printf("USAGE: %s -dither/-reverse -n [size] [src.bmp] [result.bmp.", argv[0]);
-		return 0;
+		print_helptext(argv);
+		return 1;
 	}
 
 	if (strcmp(argv[1], "-dither") == 0)
@@ -18,17 +25,19 @@ int main(int argc, char** argv)
 		int n = atoi(argv[3]);
 		dither(n, argv[4], argv[5]);
 		printf("Completed!\n");
+		return 0;
 	}
 	else if (strcmp(argv[1], "-inverse") == 0)
 	{
 		int n = atoi(argv[3]);
 		inverse(n, argv[4], argv[5]);
 		printf("Completed!\n");
+		return 0;
 	}
 	else
 	{
 		printf("Unidentifiable arguments!\n");
-		printf("USAGE: %s -dither/-reverse -n [size] [src.bmp] [result.bmp.", argv[0]);
-		return 0;
+		print_helptext(argv);
+		return 1;
 	}
 }

@@ -23,6 +23,11 @@ int main(int argc, char** argv)
 	if (strcmp(argv[1], "-dither") == 0)
 	{
 		int n = atoi(argv[3]);
+		if (n <= 0 || n % 2 == 0)
+		{
+			fprintf(stderr, "Error: Blur size must be a positive odd number.\n");
+			return 1;
+		}
 		dither(n, argv[4], argv[5]);
 		printf("Completed!\n");
 		return 0;
@@ -30,6 +35,11 @@ int main(int argc, char** argv)
 	else if (strcmp(argv[1], "-inverse") == 0)
 	{
 		int n = atoi(argv[3]);
+		if (n <= 0 || n % 2 == 0)
+		{
+			fprintf(stderr, "Error: Blur size must be a positive odd number.\n");
+			return 1;
+		}
 		inverse(n, argv[4], argv[5]);
 		printf("Completed!\n");
 		return 0;

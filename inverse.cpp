@@ -13,9 +13,14 @@
 
 void inverse(int n, char* file_path, char* save_path)
 {
+	if (n <= 0 || n % 2 == 0)
+	{
+		fprintf(stderr, "Error: Blur size must be a positive odd number.\n");
+		return;
+	}
 	printf("Running Halftoning Inverse.\n");
 	//gaussian filter code
-	double *filter = (double *)malloc(n);
+	double *filter = (double *)malloc((size_t)n * (size_t)n * sizeof(*filter));
 	double total = 0.0;
 	double sig = 5.0;
 	int i;
@@ -67,6 +72,8 @@ void inverse(int n, char* file_path, char* save_path)
 			inversed.setColor(i, j, sum_r, sum_g, sum_b);
 		}
 	}
+
+	free(filter);
 
 	inversed.save(save_path);
 }

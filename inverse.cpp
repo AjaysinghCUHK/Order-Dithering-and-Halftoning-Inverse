@@ -15,7 +15,7 @@ void inverse(int n, char* file_path, char* save_path)
 {
 	printf("Running Halftoning Inverse.\n");
 	//gaussian filter code
-	double *filter = (double *)malloc(n);
+	double *filter = (double *)malloc((size_t)n * (size_t)n * sizeof(*filter));
 	double total = 0.0;
 	double sig = 5.0;
 	int i;

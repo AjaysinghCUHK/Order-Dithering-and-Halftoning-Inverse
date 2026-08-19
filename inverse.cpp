@@ -73,5 +73,7 @@ void inverse(int n, char* file_path, char* save_path)
 		}
 	}
 
+	free(filter);
+
 	inversed.save(save_path);
 }
